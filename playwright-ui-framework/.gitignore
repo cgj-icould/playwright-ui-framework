@@ -1,0 +1,24 @@
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 测试报告
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+
+# 乱七八糟的二进制/压缩包
+*.war
+*.tar.gz
+*.zip
+*.exe
+
+# 临时测试文件
+test.json
+test-collector-copy.yaml
+
+# 环境变量与私密密钥（极其重要！！！）
+.env
+github-token.txt

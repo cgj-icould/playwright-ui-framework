@@ -1,0 +1,39 @@
+# 1. 接收器：接收你 Python 代码发来的数据
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+# 2. 处理器：在发送前做一些优化（比如批量打包、防内存溢出）
+processors:
+  batch:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 75
+    spike_limit_percentage: 20
+
+# 3. 导出器：把数据分发去哪？
+exporters:
+  # 发给 Jaeger (注意：如果是 Docker 内通信，需要用容器名)
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+  # 暴露给 Prometheus 来抓取（端口用 8889）
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+
+# 4. 组装管道：把上面的组件串起来
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/jaeger]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]

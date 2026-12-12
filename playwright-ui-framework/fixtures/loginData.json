@@ -1,0 +1,4 @@
+[
+  { "scenario": "正常登录", "email": "Admin", "password": "admin123", "expected": "Dashboard" },
+  { "scenario": "密码错误", "email": "Admin", "password": "wrongpass", "expected": "Invalid credentials" }
+]
