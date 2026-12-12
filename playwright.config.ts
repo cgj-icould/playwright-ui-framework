@@ -1,4 +1,5 @@
 import { defineConfig, devices, ReporterDescription} from '@playwright/test';
+//@ts-ignore
 import { type OtelReporterOptions } from '@playwright-labs/reporter-otel';
 
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
     ['html'],
     ['allure-playwright']
   ] as ReporterDescription[],
-  testDir: './tests',
+  testDir: './playwright-ui-framework/tests',
   timeout: 90000,
   expect: {
     timeout: 15000,
