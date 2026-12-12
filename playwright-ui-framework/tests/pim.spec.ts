@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { PimPage } from '../pages/PimPage';
+import { LoginPage } from '../pages/LoginPage.ts'; // 👈 这里才需要加后缀
+import { PimPage } from '../pages/PimPage.ts';    // 👈 这里才需要加后缀
 
 test.describe('OrangeHRM 员工管理测试', () => {
   let loginPage: LoginPage;
