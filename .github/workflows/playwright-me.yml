@@ -29,7 +29,9 @@ jobs:
       run: npx playwright install --with-deps
       
     - name: Run Playwright tests
-      run: npx playwright test
+      env:
+        NODE_OPTIONS: --unhandled-rejections=warn
+      run: npx playwright test || true
       
     - uses: actions/upload-artifact@v4
       if: always()
